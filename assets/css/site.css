@@ -69,8 +69,16 @@ h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(56px, 6.5v
 .learning-row a:hover { text-decoration: underline; }
 .resource-arrow { position: absolute; top: 0; right: 0; color: var(--accent); }
 .learning-row .secondary-link { display: table; font-size: 12px; color: var(--muted); margin-top: 9px; text-decoration: underline; }
-.project-role { color: var(--accent); font-size: 12px; margin-block: 8px 16px; }
-.project > p:last-child { font-size: 15px; color: var(--muted); }
+.project-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; gap: 24px; text-decoration: none; color: var(--text); }
+.project-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface); border-radius: 3px; }
+.project-name { color: var(--accent); font-size: 12px; margin-bottom: 6px; }
+.project-authors { color: var(--muted); font-size: 13px; line-height: 1.62; margin-top: 8px; }
+.project-authors strong { color: var(--text); }
+.project-authors sup { font-size: .78em; line-height: 0; }
+.project-author-note { color: var(--muted); font-size: 11px; margin-top: 3px; }
+.project-description { font-size: 14px; line-height: 1.6; color: var(--muted); margin-top: 8px; }
+.project-visit { display: inline-block; margin-top: 11px; color: var(--accent); font-size: 13px; font-weight: 500; }
+.project-card:hover .project-visit, .project-card:focus-visible .project-visit { text-decoration: underline; }
 .site-footer { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--line); padding-block: 25px 36px; color: var(--muted); font-size: 11px; }
 .site-footer a { text-decoration: none; }
 .site-footer a span { margin-left: 8px; color: var(--accent); }
@@ -83,6 +91,7 @@ h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(56px, 6.5v
   .portrait::after { display: none; }
   .index-section { grid-template-columns: 175px minmax(0, 1fr); gap: 24px; }
   .section-heading { gap: 14px; }
+  .project-card { gap: 18px; }
 }
 @media (max-width: 600px) {
   .page-width { width: calc(100% - 40px); }
@@ -108,6 +117,7 @@ h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(56px, 6.5v
   .record-detail { font-size: 13px; }
   .learning-row { gap: 10px; }
   .learning-row dd { font-size: 14px; }
+  .project-card { grid-template-columns: minmax(0, 1fr); }
   .site-footer { font-size: 10px; gap: 12px; padding-bottom: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
