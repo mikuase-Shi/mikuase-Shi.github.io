@@ -59,7 +59,22 @@ h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(56px, 6.5v
 .record-date { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; letter-spacing: .035em; margin-bottom: 8px; }
 .record h3, .project h3 { font-size: 16px; font-weight: 600; line-height: 1.55; }
 .record-detail { color: var(--muted); font-size: 14px; margin-top: 5px; }
-.records .record + .record { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+.records { container-type: inline-size; }
+.records > * + * { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+.record-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.record-pair .record { align-items: center; }
+.record-pair .institution-logo { margin-top: 0; border-radius: 0; }
+.record-pair .record-detail { display: flex; align-items: baseline; gap: 0 7px; }
+.record-pair .record-detail span { color: var(--accent); }
+.record-detail a { text-decoration-color: var(--accent); }
+@container (max-width: 565px) {
+  .record-pair { gap: 16px; }
+  .record-pair .record { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: stretch; gap: 10px; }
+  .record-pair .record > a { width: fit-content; }
+  .record-pair .record-body { display: flex; flex-direction: column; justify-content: space-between; }
+  .record-pair .record-detail { flex-direction: column; }
+  .record-pair .record-detail span { display: none; }
+}
 .current-dot { width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%; background: var(--accent); }
 .learning-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 20px; }
 .learning-row + .learning-row { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
