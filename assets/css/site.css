@@ -40,6 +40,17 @@ h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(56px, 6.5v
 .contact-links a { text-decoration: none; }
 .contact-divider { color: var(--accent); opacity: .65; }
 .portrait { grid-column: 2; grid-row: 1 / 3; position: relative; margin-top: 6px; }
+/* Lift the shadows across the face without changing the original photo. */
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1;
+  pointer-events: none;
+  -webkit-backdrop-filter: brightness(1.15);
+  backdrop-filter: brightness(1.15);
+  mask-image: radial-gradient(ellipse 17% 21% at 46.5% 38%, black 42%, transparent);
+}
 .portrait::after { content: ""; width: 40px; height: 3px; display: block; margin-top: 20px; background: var(--accent); }
 .portrait img { aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
 .about { grid-column: 1; max-width: 700px; }
