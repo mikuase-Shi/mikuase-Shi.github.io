@@ -1,4 +1,4 @@
-# Sheng Shi
+# Shi Sheng
 
 Personal academic website: https://mikuase-shi.github.io/
 
