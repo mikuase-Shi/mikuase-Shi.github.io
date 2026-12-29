@@ -173,6 +173,8 @@ h1 { font: 400 clamp(64px, 6.5vw, 86px)/1.06 var(--serif); letter-spacing: -.055
   text-decoration: none;
 }
 .contact-links svg { width: 17px; height: 17px; color: var(--accent-ink); }
+.contact-links .x-link { justify-content: center; width: 36px; margin-inline: -8px; }
+.x-link svg { fill: currentColor; stroke: none; color: inherit; }
 .cv-link { padding: 0 14px; border: 1px solid var(--line); border-radius: 5px; }
 .cv-link:hover { border-color: var(--accent); background: var(--surface); }
 
@@ -291,6 +293,9 @@ h1 { font: 400 clamp(64px, 6.5vw, 86px)/1.06 var(--serif); letter-spacing: -.055
   .index-section { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-block: 32px; }
   .project-media { max-width: none; }
 }
+@media (max-width: 640px) {
+  .contact-links a:first-child { flex-basis: 100%; }
+}
 @media (max-width: 600px) {
   .page-width { width: calc(100% - 40px); }
   .masthead { min-height: 70px; }
@@ -305,9 +310,8 @@ h1 { font: 400 clamp(64px, 6.5vw, 86px)/1.06 var(--serif); letter-spacing: -.055
   .portrait { margin: 0 7px 5px 0; }
   .portrait::after { right: -10px; bottom: -10px; background-size: 7px 7px; }
   .about { font-size: 15px; }
-  .contact-links { font-size: 13px; column-gap: 16px; }
+  .contact-links { font-size: 13px; column-gap: 14px; }
   .contact-links a { min-height: 34px; gap: 6px; }
-  .contact-links a:first-child { flex-basis: 100%; }
   .cv-link { padding: 0 10px; }
   .record { grid-template-columns: 40px minmax(0, 1fr); gap: 15px; }
   .institution-logo { width: 40px; height: 40px; }
@@ -315,6 +319,10 @@ h1 { font: 400 clamp(64px, 6.5vw, 86px)/1.06 var(--serif); letter-spacing: -.055
   .learning-row { gap: 10px; }
   .project-links { gap: 2px 15px; font-size: 13px; }
   .site-footer { font-size: 11px; }
+}
+@media (max-width: 359px) {
+  .contact-links { column-gap: 10px; }
+  .contact-links .cv-link svg { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   a, button { transition: color .16s ease, background-color .16s ease, border-color .16s ease; }
