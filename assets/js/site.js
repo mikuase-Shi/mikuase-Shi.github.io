@@ -27,26 +27,51 @@
 })();
 
 (() => {
-  const cover = document.querySelector(".project-cover");
-  if (!cover || !("IntersectionObserver" in window)) return;
+  const video = document.querySelector(".project-cover");
+  const button = document.querySelector(".video-toggle");
+  if (!video || !button) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry.intersectionRatio < 0.6 || reducedMotion.matches) {
-      cover.pause();
-      return;
-    }
-    if (!cover.hasAttribute("src")) cover.src = cover.dataset.src;
-    if (!cover.ended) cover.play().catch(() => {});
-  }, { threshold: 0.6 });
+  let inView = false;
+  let autoplay = !reducedMotion.matches;
 
-  observer.observe(cover);
-  cover.addEventListener("ended", () => observer.disconnect(), { once: true });
+  function playPreview() {
+    if (!video.hasAttribute("src")) video.src = video.dataset.src;
+    video.play().catch(() => {
+      // A browser can block autoplay. Keep the manual play action available.
+      if (video.error) button.hidden = true;
+    });
+  }
+
+  function updateButton() {
+    button.classList.toggle("playing", !video.paused);
+    const action = video.ended ? "Replay" : video.paused ? "Play" : "Pause";
+    button.setAttribute("aria-label", action + " project preview");
+  }
+
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    autoplay = video.paused && !reducedMotion.matches;
+    if (video.paused) playPreview();
+    else video.pause();
+  });
+  video.addEventListener("play", updateButton);
+  video.addEventListener("pause", updateButton);
+  video.addEventListener("ended", () => {
+    autoplay = false;
+    updateButton();
+  });
+
+  if (!("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= 0.6;
+    if (!inView) video.pause();
+    else if (autoplay) playPreview();
+  }, { threshold: 0.6 });
+  observer.observe(video);
   reducedMotion.addEventListener("change", ({ matches }) => {
-    if (matches) {
-      cover.pause();
-      cover.removeAttribute("src");
-      cover.load();
-    }
+    autoplay = !matches && !video.ended;
+    if (matches) video.pause();
+    else if (inView && autoplay) playPreview();
   });
 })();
